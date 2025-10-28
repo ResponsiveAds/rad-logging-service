@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ad Logging Service - Test Page</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 20px;
+            background-color: #f5f5f5;
+        }
+        .container {
+            max-width: 800px;
+            margin: 0 auto;
+            background: white;
+            padding: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+        .ad-container {
+            border: 2px dashed #ccc;
+            padding: 20px;
+            margin: 20px 0;
+            text-align: center;
+            background-color: #fafafa;
+            border-radius: 4px;
+        }
+        .test-button {
+            background-color: #007bff;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            margin: 10px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 14px;
+        }
+        .test-button:hover {
+            background-color: #0056b3;
+        }
+        .status {
+            margin: 20px 0;
+            padding: 10px;
+            background-color: #e7f3ff;
+            border-left: 4px solid #007bff;
+            border-radius: 4px;
+        }
+        .logs {
+            background-color: #f8f9fa;
+            border: 1px solid #dee2e6;
+            padding: 15px;
+            border-radius: 4px;
+            font-family: monospace;
+            font-size: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+            margin-top: 20px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🚀 Ad Logging Service - Test Page</h1>
+        
+        <div class="status">
+            <strong>Status:</strong> Logging service is active and tracking all interactions on this page.
+        </div>
+
+        <h2>Test Ad Creative Area</h2>
+        <div class="ad-container">
+            <!-- Original Responsiveads.com ad -->
+            <ins id="responsivead-636b99dfc0056f2d2b1918a6"></ins>
+            
+            <!-- Test interaction elements -->
+            <div style="margin-top: 20px;">
+                <h3>Test Interactions</h3>
+                <button class="test-button" onclick="testClick()">Test Click Event</button>
+                <button class="test-button" onclick="testError()">Test Error Logging</button>
+                <button class="test-button" onclick="testCustomLog()">Test Custom Log</button>
+                <button class="test-button" onclick="simulateAdInteraction()">Simulate Ad Interaction</button>
+            </div>
+        </div>
+
+        <h2>Real-time Log Output</h2>
+        <div id="logOutput" class="logs">
+            Logs will appear here...
+        </div>
+
+        <h2>Instructions</h2>
+        <ol>
+            <li>This page includes the logging script and tracks all interactions</li>
+            <li>Click the test buttons above to generate different types of logs</li>
+            <li>Check your server console or log files to see the captured data</li>
+            <li>Use the API endpoints to retrieve structured log data</li>
+        </ol>
+    </div>
+
+    <!-- Original Responsiveads.com script -->
+    <script>
+        var Radical = Radical || [];
+        Radical.push(['636b99dfc0056f2d2b1918a6', { 
+            adSource: '//edit.responsiveads.com/ads/', 
+            clickthrough: '%%CLICK_URL_UNESC%%', 
+            flowline: '636b99e1c0056f2d2b1918a7', 
+            deployment: '636b99e8c0056f2d2b1918ac', 
+            isFluid: true, 
+            sizes: ["2560x512", "2560x512", "1800x360", "1800x360", "1280x320", "1280x320", "600x338", "600x338"], 
+            fallbacks: true, 
+            fallbackOptions: { minIE: 10 }, 
+            overridePlacement: null, 
+            https: true, 
+            moat: false, 
+            dfpvu: false, 
+            dfpcb: '%%CACHEBUSTER%%', 
+            asid: '%eaid!', 
+            ascid: '%ecid!', 
+            asadv: '%eadv!', 
+            asbid: '%ebuy!', 
+            asenv: '%eenv!', 
+            aspla: '%epid!', 
+            GDN: false, 
+            dm: true, 
+            asdm: '%%SITE%%', 
+            flowlineTarget: null, 
+            mraid: false, 
+            applenews: false, 
+            gntv: false, 
+            source: '%%PATTERN:source%%', 
+            dcnl: false 
+        }]);
+        (function (d, r) {
+            if (r.state > 0) { return } 
+            r.state = 1; 
+            var s = d.createElement('script');
+            s.src = 'https://publish.responsiveads.com/libs/radical.r7.min.js'; 
+            s.id = 'rad-lib-script'; 
+            d.getElementsByTagName('head')[0].appendChild(s);
+        }(document, Radical));
+    </script>
+
+    <!-- Load our logging script -->
+    <script src="/logging-script.js"></script>
+
+    <!-- Test functions -->
+    <script>
+        function testClick() {
+            console.log('Test click button pressed');
+            if (window.AdLogger) {
+                AdLogger.logBehavior('test-click', { button: 'test-click-btn' });
+            }
+            addLogToOutput('Test click event logged');
+        }
+
+        function testError() {
+            console.error('This is a test error');
+            try {
+                // Intentionally cause an error
+                nonExistentFunction();
+            } catch (error) {
+                if (window.AdLogger) {
+                    AdLogger.logError(error, { context: 'test-error' });
+                }
+            }
+            addLogToOutput('Test error logged');
+        }
+
+        function testCustomLog() {
+            console.log('Custom log message for testing');
+            if (window.AdLogger) {
+                AdLogger.log('info', 'Custom test log', { 
+                    testData: 'sample data',
+                    timestamp: new Date().toISOString()
+                });
+            }
+            addLogToOutput('Custom log message sent');
+        }
+
+        function simulateAdInteraction() {
+            console.log('Simulating ad interaction');
+            if (window.AdLogger) {
+                AdLogger.logBehavior('ad-interaction', {
+                    type: 'simulated',
+                    element: 'test-ad',
+                    action: 'hover-then-click'
+                });
+            }
+            addLogToOutput('Ad interaction simulated');
+        }
+
+        function addLogToOutput(message) {
+            const logOutput = document.getElementById('logOutput');
+            const timestamp = new Date().toLocaleTimeString();
+            logOutput.innerHTML += `[${timestamp}] ${message}\n`;
+            logOutput.scrollTop = logOutput.scrollHeight;
+        }
+
+        // Log page load
+        window.addEventListener('load', function() {
+            addLogToOutput('Page loaded - logging service initialized');
+        });
+    </script>
+
+</body>
+
+</html>
