@@ -1,11 +1,10 @@
 {
-  "name": "ad-logging-service",
+  "name": "rad-logging-service",
   "version": "1.0.0",
   "description": "A logging service for tracking HTML5 ad creative behavior and environment data in mobile apps",
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
-    "dev": "node index.js",
     "start:tunnel": "echo 'Set your tunnel URL first: export TUNNEL_URL=https://your-domain.loclx.io' && node index.js",
     "test": "echo \"Error: no test specified\" && exit 1",
     "logs:today": "node -e \"console.log('Logs for today:'); const fs=require('fs'); try { const logs=fs.readFileSync('./logs/ad-logs-' + new Date().toISOString().split('T')[0] + '.json', 'utf8'); console.log(logs); } catch(e) { console.log('No logs found for today'); }\""
@@ -18,7 +17,7 @@
     "mobile-ads",
     "tracking"
   ],
-  "author": "Your Name",
+  "author": "Primoz Zagoricnik",
   "license": "MIT",
   "dependencies": {
     "cors": "^2.8.5",
