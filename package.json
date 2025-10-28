@@ -5,6 +5,8 @@
   "main": "index.js",
   "scripts": {
     "start": "node index.js",
+    "dev": "node index.js",
+    "start:tunnel": "echo 'Set your tunnel URL first: export TUNNEL_URL=https://your-domain.loclx.io' && node index.js",
     "test": "echo \"Error: no test specified\" && exit 1",
     "logs:today": "node -e \"console.log('Logs for today:'); const fs=require('fs'); try { const logs=fs.readFileSync('./logs/ad-logs-' + new Date().toISOString().split('T')[0] + '.json', 'utf8'); console.log(logs); } catch(e) { console.log('No logs found for today'); }\""
   },
@@ -21,6 +23,9 @@
   "dependencies": {
     "cors": "^2.8.5",
     "express": "^4.18.1"
+  },
+  "optionalDependencies": {
+    "dotenv": "^16.0.0"
   },
   "engines": {
     "node": ">=14.0.0"

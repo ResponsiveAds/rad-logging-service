@@ -6,8 +6,8 @@
 (function() {
     'use strict';
     
-    // Configuration - Update this URL to your tunnel endpoint
-    const LOGGING_SERVER = 'https://radprimoz.eu.loclx.io';
+    // Configuration - This URL will be automatically replaced by the server with TUNNEL_URL env var
+    const LOGGING_SERVER = '__TUNNEL_URL_PLACEHOLDER__';
     
     // Logging utility
     const AdLogger = {
